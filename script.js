@@ -1,0 +1,57 @@
+/* =========================================================
+   JAVASCRIPT DE BONS
+   ========================================================= */
+
+/* Si la persona tiene activado "reducir movimiento", no animamos */
+const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+/* ===== 1. MENÚ FIJO: toma un fondo suave cuando bajás ===== */
+const menu = document.querySelector('.menu');
+
+function revisarScroll() {
+  // Si bajaste más de 20px, le agregamos la clase "con-fondo" (se define en el CSS)
+  menu.classList.toggle('con-fondo', window.scrollY > 20);
+}
+
+window.addEventListener('scroll', revisarScroll, { passive: true });
+revisarScroll();
+
+
+/* ===== 2. LOS ELEMENTOS APARECEN SUAVEMENTE AL BAJAR ===== */
+// Esta clase le avisa al CSS que JavaScript está funcionando
+document.documentElement.classList.add('js');
+
+const elementos = document.querySelectorAll('.hero-texto > *, .hero-imagen, .sobre-texto > *, .sobre-foto');
+
+elementos.forEach(function (el, i) {
+  el.classList.add('aparece');
+  el.style.transitionDelay = (i % 4) * 120 + 'ms';   // aparecen uno después del otro
+});
+
+if ('IntersectionObserver' in window) {
+  const observador = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (entrada) {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('visible');
+        observador.unobserve(entrada.target);          // una sola vez
+      }
+    });
+  }, { threshold: 0.15 });
+
+  elementos.forEach(function (el) { observador.observe(el); });
+} else {
+  // Navegadores muy viejos: se muestran todos directamente
+  elementos.forEach(function (el) { el.classList.add('visible'); });
+}
+
+
+/* ===== 3. LOGO =====
+   Que se escriba cada 3 segundos lo hace el CSS.
+   Acá solo hacemos que, al hacer clic, subas suavemente al inicio. */
+const logo = document.querySelector('.logo');
+
+logo.addEventListener('click', function (evento) {
+  evento.preventDefault();
+  window.scrollTo({ top: 0, behavior: sinMovimiento ? 'auto' : 'smooth' });
+});
