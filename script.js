@@ -1,5 +1,7 @@
 /* =========================================================
    JAVASCRIPT DE BONS
+   Tres efectos suaves. Cada bloque es independiente:
+   si alguno no te gusta, borrá solo ese bloque.
    ========================================================= */
 
 /* Si la persona tiene activado "reducir movimiento", no animamos */
@@ -22,7 +24,7 @@ revisarScroll();
 // Esta clase le avisa al CSS que JavaScript está funcionando
 document.documentElement.classList.add('js');
 
-const elementos = document.querySelectorAll('.hero-texto > *, .hero-imagen, .sobre-texto > *, .sobre-foto');
+const elementos = document.querySelectorAll('.hero-texto > *, .hero-imagen, .sobre-texto > *, .sobre-foto, .grilla-proyectos');
 
 elementos.forEach(function (el, i) {
   el.classList.add('aparece');
@@ -48,10 +50,12 @@ if ('IntersectionObserver' in window) {
 
 /* ===== 3. LOGO =====
    Que se escriba cada 3 segundos lo hace el CSS.
-   Acá solo hacemos que, al hacer clic, subas suavemente al inicio. */
+   Acá solo hacemos que, al hacer clic en el inicio, subas suavemente. */
 const logo = document.querySelector('.logo');
 
 logo.addEventListener('click', function (evento) {
+  // Solo en la página de inicio (href="#"); en las otras, el logo te lleva al inicio
+  if (logo.getAttribute('href') !== '#') return;
   evento.preventDefault();
   window.scrollTo({ top: 0, behavior: sinMovimiento ? 'auto' : 'smooth' });
 });
